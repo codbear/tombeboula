@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tombeboula - Tirage au Sort</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation entre les modes -->
+    <div class="mode-selector">
+        <button id="configModeBtn" class="mode-btn active">
+            ⚙️ CONFIGURATION
+        </button>
+        <button id="streamModeBtn" class="mode-btn">
+            📺 MODE STREAM
+        </button>
+    </div>
+
+    <!-- MODE CONFIGURATION -->
+    <div id="configMode" class="mode-container active">
+        <div class="container">
+            <h1>🎲 Configuration Tombeboula 🎲</h1>
+            
+            <!-- Section pour ajouter les participants -->
+            <div class="setup-section">
+                <h2>Ajouter des Participants</h2>
+                <div class="add-participant">
+                    <input type="text" id="participantName" placeholder="Nom du participant">
+                    <input type="number" id="ticketCount" min="1" value="1" placeholder="Nombre de tickets">
+                    <button id="addParticipantBtn">Ajouter</button>
+                </div>
+                
+                <!-- Zone de texte pour importer une liste -->
+                <div class="import-section">
+                    <h3>Ou importer une liste :</h3>
+                    <textarea id="importList" placeholder="Format: Nom:Tickets&#10;Jean:3&#10;Marie:2&#10;Pierre:1"></textarea>
+                    <button id="importParticipantsBtn">Importer la Liste</button>
+                </div>
+            </div>
+
+            <!-- Liste des participants -->
+            <div class="participants-section">
+                <h2>Participants Inscrits (<span id="totalTickets">0</span> tickets au total)</h2>
+                <div id="participantsList" class="participants-list"></div>
+            </div>
+
+            <!-- Historique des gagnants -->
+            <div class="history-section">
+                <h2>Historique des Tirages</h2>
+                <div id="winnerHistory" class="winner-history"></div>
+            </div>
+
+            <!-- Contrôles -->
+            <div class="controls">
+                <button id="resetAllBtn" class="reset-button">Réinitialiser Tout</button>
+                <button id="goToStreamBtn" class="stream-ready-button">
+                    📺 PASSER EN MODE STREAM
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODE STREAM -->
+    <div id="streamMode" class="mode-container">
+        <div class="stream-container">
+            <!-- Header Stream -->
+            <div class="stream-header">
+                <h1 class="stream-title">🎲 TOMBEBOULA 🎲</h1>
+                <div class="stream-info">
+                    <div class="participants-count">
+                        <span class="label">PARTICIPANTS:</span>
+                        <span id="streamParticipantsCount" class="count">0</span>
+                    </div>
+                    <div class="tickets-count">
+                        <span class="label">TICKETS RESTANTS:</span>
+                        <span id="streamTicketsCount" class="count">0</span>
+                    </div>
+                    <div class="draws-count">
+                        <span class="label">TIRAGES:</span>
+                        <span id="streamDrawsCount" class="count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone de tirage principale -->
+            <div class="stream-draw-section">
+                <div class="carousel-container">
+                    <div class="carousel-wrapper">
+                        <div id="participantCarousel" class="participant-carousel">
+                            <div class="carousel-track" id="carouselTrack">
+                                <!-- Les cartes seront générées dynamiquement -->
+                            </div>
+                        </div>
+                        <div class="carousel-pointer">👆</div>
+                    </div>
+                    <div class="carousel-status" id="carouselStatus">PRÊT POUR LE TIRAGE !</div>
+                </div>
+                
+                <button id="streamDrawButton" class="stream-draw-button">
+                    🎰 LANCER LE TIRAGE 🎰
+                </button>
+                
+                <div id="streamWinner" class="stream-winner-display"></div>
+            </div>
+
+            <!-- Derniers gagnants -->
+            <div class="stream-recent-winners">
+                <h2>🏆 DERNIERS GAGNANTS 🏆</h2>
+                <div id="streamRecentList" class="stream-recent-list"></div>
+            </div>
+
+            <!-- Contrôles stream -->
+            <div class="stream-controls">
+                <button id="backToConfigBtn" class="back-to-config-btn">
+                    ⚙️ RETOUR CONFIG
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts des composants -->
+    <script src="js/participant-manager.js"></script>
+    <script src="js/carousel-component.js"></script>
+    <script src="js/draw-manager.js"></script>
+    <script src="js/ui-manager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
