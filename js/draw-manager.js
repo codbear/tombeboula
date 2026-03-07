@@ -74,13 +74,6 @@ class DrawManager {
             </div>
         `;
         
-        // Effects
-        if (isStream) {
-            this.createConfetti(100);
-        } else {
-            this.createConfetti(50);
-        }
-        
         // Record draw
         this.participantManager.recordDraw(winner);
         if (this.uiManager) {
@@ -100,26 +93,4 @@ class DrawManager {
         }, 3000);
     }
     
-    createConfetti(count) {
-        const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b', '#eb4d4b', '#6c5ce7', '#a29bfe', '#ffd700'];
-        
-        for (let i = 0; i < count; i++) {
-            setTimeout(() => {
-                const confetti = document.createElement('div');
-                confetti.className = 'confetti';
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.width = (Math.random() * 8 + 4) + 'px';
-                confetti.style.height = confetti.style.width;
-                
-                document.body.appendChild(confetti);
-                
-                setTimeout(() => {
-                    if (confetti.parentNode) {
-                        confetti.parentNode.removeChild(confetti);
-                    }
-                }, 3000);
-            }, Math.random() * 1000);
-        }
-    }
 }
