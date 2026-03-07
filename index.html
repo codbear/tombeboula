@@ -20,7 +20,7 @@
     <!-- MODE CONFIGURATION -->
     <div id="configMode" class="mode-container active">
         <div class="container">
-            <h1>🎲 Configuration Tombeboula 🎲</h1>
+            <h1>Configuration</h1>
             
             <!-- Section pour ajouter les participants -->
             <div class="setup-section">
@@ -35,7 +35,8 @@
                 <div class="import-section">
                     <h3>Ou importer une liste :</h3>
                     <textarea id="importList" placeholder="Format: Nom:Tickets&#10;Jean:3&#10;Marie:2&#10;Pierre:1"></textarea>
-                    <button id="importParticipantsBtn">Importer la Liste</button>
+                    <button id="importParticipantsBtn">Importer la liste</button>
+                    <button id="resetAllBtn" class="reset-button">Réinitialiser tout</button>
                 </div>
             </div>
 
@@ -50,14 +51,6 @@
                 <h2>Historique des Tirages</h2>
                 <div id="winnerHistory" class="winner-history"></div>
             </div>
-
-            <!-- Contrôles -->
-            <div class="controls">
-                <button id="resetAllBtn" class="reset-button">Réinitialiser Tout</button>
-                <button id="goToStreamBtn" class="stream-ready-button">
-                    📺 PASSER EN MODE STREAM
-                </button>
-            </div>
         </div>
     </div>
 
@@ -66,7 +59,7 @@
         <div class="stream-container">
             <!-- Header Stream -->
             <div class="stream-header">
-                <h1 class="stream-title">🎲 TOMBEBOULA 🎲</h1>
+                <h1 class="stream-title">Giveaway Simulator</h1>
                 <div class="stream-info">
                     <div class="participants-count">
                         <span class="label">PARTICIPANTS:</span>
@@ -108,13 +101,6 @@
             <div class="stream-recent-winners">
                 <h2>🏆 DERNIERS GAGNANTS 🏆</h2>
                 <div id="streamRecentList" class="stream-recent-list"></div>
-            </div>
-
-            <!-- Contrôles stream -->
-            <div class="stream-controls">
-                <button id="backToConfigBtn" class="back-to-config-btn">
-                    ⚙️ RETOUR CONFIG
-                </button>
             </div>
         </div>
     </div>

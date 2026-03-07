@@ -6,7 +6,11 @@
 
 body {
     font-family: 'Arial', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-image: url('images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     min-height: 100vh;
     color: #333;
     overflow-x: hidden;
@@ -147,8 +151,17 @@ h3 {
     transition: background-color 0.3s, transform 0.2s;
 }
 
+.import-section .reset-button {
+    background: #e53e3e;
+}
+
 .add-participant button:hover, .import-section button:hover {
     background: #5a67d8;
+    transform: translateY(-2px);
+}
+
+.import-section .reset-button:hover {
+    background: #c53030;
     transform: translateY(-2px);
 }
 
